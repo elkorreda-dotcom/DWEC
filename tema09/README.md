@@ -29,3 +29,9 @@ Al pulsar en «interior», el evento baja primero (captura: exterior → medio �
 <img src="capturas/D.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
 El código postal 53000 falla porque la provincia 53 no existe (de 01 a 52) y la matrícula con vocales falla porque solo admite consonantes. `^` y `$` obligan a que la expresión cubra todo el texto, no un trozo. Sin la `g`, `replace()` solo oculta el primer teléfono y `match()` devuelve la primera coincidencia con sus datos (`index`, `input`), no la lista de todas.
+
+### e) Ejercicio 6: preferencias en cookies
+
+<img src="capturas/e.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
+
+Después de guardar mi nombre con el tema oscuro y recargar, la página lee las cookies y aplica el tema. `document.cookie` solo enseña `nombre=…; tema=oscuro`: los atributos `max-age` (30 días en segundos), `path=/` y `SameSite=Lax` no se leen, solo se usan al escribirla. Para borrarla se vuelve a escribir vacía con `max-age=0` y el mismo `path`.
