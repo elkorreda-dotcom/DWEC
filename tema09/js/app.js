@@ -277,43 +277,78 @@ const TREINTA_DIAS = 60 * 60 * 24 * 30;                      // max-age va en se
 const formPrefs = document.querySelector("#formPrefs");
 const nombre6 = document.querySelector("#nombre6");
 
-// Ya está hecha: crea o cambia UNA cookie (las demás siguen ahí). Es el modelo para escribirlas
+// Crea o cambia UNA cookie (las demás siguen ahí)
 function guardarCookie(nombre, valor) {
   document.cookie = `${nombre}=${encodeURIComponent(valor)}; max-age=${TREINTA_DIAS}; path=/; SameSite=Lax`;
 }
 
-// TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
-//       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
-//       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
-//       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
+// Devuelve el valor decodificado de la cookie, o null si no está
 function leerCookie(nombre) {
-
+  const trozo = document.cookie
+    .split("; ")
+    .find((c) => c.startsWith(`${nombre}=`));
+  if (trozo === undefined) {
+    return null;
+  }
+  // Todo lo que va detrás del primer "=" (aunque el valor tenga otro "=")
+  return decodeURIComponent(trozo.slice(nombre.length + 1));
 }
 
-// TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
+// Para borrarla: la misma cookie, vacía, con max-age=0 y el mismo path
 function borrarCookie(nombre) {
-
+  document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
+  console.log(`Ejercicio 6 · cookie borrada: ${nombre}`);
 }
 
-// Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
+// Pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
 function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
+// Aplica lo que haya en las cookies: tema, formulario, saludo y document.cookie
 function mostrarPreferencias() {
+  const nombre = leerCookie("nombre");
+  const tema = leerCookie("tema") ?? "claro";
 
+  aplicarTema(tema);
+  document.querySelector(tema === "oscuro" ? "#temaOscuro" : "#temaClaro").checked = true;
+  nombre6.value = nombre ?? "";
+
+  const saludo = document.querySelector("#saludo");
+  if (nombre === null) {
+    saludo.textContent = "No hay preferencias guardadas.";
+  } else {
+    saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+  }
+
+  document.querySelector("#verCookies").textContent = document.cookie === "" ? "(vacío)" : document.cookie;
+  console.log("Ejercicio 6 · cookies:", document.cookie);
 }
 
-// TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
-//       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
-//       y llama a mostrarPreferencias().
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombre = nombre6.value.trim();
+  if (nombre === "") {
+    nombre6.classList.add("is-invalid");
+    console.log("Ejercicio 6 · nombre vacío: no se guarda nada");
+    return;
+  }
+  nombre6.classList.remove("is-invalid");
+  const tema = document.querySelector("[name='tema']:checked").value;
+  guardarCookie("nombre", nombre);
+  guardarCookie("tema", tema);
+  console.log(`Ejercicio 6 · guardado: ${nombre}, ${tema}`);
+  mostrarPreferencias();
+});
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+nombre6.addEventListener("input", () => nombre6.classList.remove("is-invalid"));
+
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+  formPrefs.reset();
+  mostrarPreferencias();
+});
 
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
