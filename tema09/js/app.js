@@ -125,8 +125,7 @@ const verCaptura = document.querySelector("#verCaptura");
 const pararEnMedio = document.querySelector("#pararEnMedio");
 let ultimoEvento = null;
 
-// Ya está hecha: escribe en #registro3 la fase y la caja que está escuchando (e.currentTarget).
-// El MISMO objeto event viaja por las tres cajas: si llega otro, es un clic nuevo y la lista empieza de cero.
+// Escribe en #registro3 la fase y la caja que está escuchando (e.currentTarget)
 function anotar3(e, fase) {
   if (e !== ultimoEvento) {
     registro3.textContent = "";
@@ -138,13 +137,24 @@ function anotar3(e, fase) {
   console.log(`Ejercicio 3 · ${li.textContent}`);
 }
 
-// TODO: a cada caja (#exterior, #medio, #interior: querySelectorAll y forEach) engánchale DOS manejadores de click:
-//       · uno en la fase de captura (true como tercer parámetro) que, si #verCaptura está marcada (checked),
-//         llame a anotar3(e, "captura");
-//       · otro en la de burbujeo (sin tercer parámetro) que llame a anotar3(e, "burbujeo") y que, si #pararEnMedio
-//         está marcada y la caja que escucha es #medio (e.currentTarget.id), pare la propagación con
-//         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
-//         registro3.lastElementChild.append(" → stopPropagation()").
+// Dos manejadores en cada caja: uno en la captura (baja) y otro en el burbujeo (sube)
+document.querySelectorAll("#exterior, #medio, #interior").forEach((caja) => {
+  // Captura: true como tercer parámetro
+  caja.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+
+  // Burbujeo: sin tercer parámetro
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+    }
+  });
+});
 
 
 // ============================================================
