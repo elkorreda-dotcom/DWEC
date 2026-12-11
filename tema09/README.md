@@ -39,3 +39,16 @@ Después de guardar mi nombre con el tema oscuro y recargar, la página lee las 
 ## Reflexión
 
 La delegación funciona gracias al burbujeo: el clic en un `<li>` sube hasta la lista, así que con un solo manejador en el padre controlo todos los hijos, también los que se crean después, y no tengo que añadir ni quitar manejadores cada vez. Comprobar un formato con una expresión regular en el navegador no basta porque el usuario puede desactivar JavaScript o mandar los datos directamente al servidor: sirve para avisar rápido, pero el servidor tiene que volver a validarlo. En una cookie guardaría preferencias pequeñas y sin importancia, como el tema o el idioma. Nunca guardaría contraseñas, datos bancarios ni datos personales, porque se envían en cada petición y se pueden leer desde el navegador.
+
+## Fuentes
+
+- [MDN · EventTarget.addEventListener()](https://developer.mozilla.org/es/docs/Web/API/EventTarget/addEventListener)
+- [MDN · Introducción a los eventos (burbujeo y captura)](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/Events)
+- [MDN · KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key)
+- [MDN · Expresiones regulares](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Regular_expressions)
+- [MDN · Document.cookie](https://developer.mozilla.org/es/docs/Web/API/Document/cookie)
+- [regex101](https://regex101.com/)
+
+## Uso de IA
+
+He usado Claude (Anthropic) para orientarme con los ejercicios y revisar el código. Después lo he probado en mi equipo con Live Server, he revisado cada ejercicio con la consola abierta y he hecho las capturas yo.
