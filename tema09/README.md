@@ -51,4 +51,4 @@ La delegación funciona gracias al burbujeo: el clic en un `<li>` sube hasta la 
 
 ## Uso de IA
 
-He usado Claude (Anthropic) para orientarme con los ejercicios y revisar el código. Después lo he probado en mi equipo con Live Server, he revisado cada ejercicio con la consola abierta y he hecho las capturas yo.
+He usado Claude (Anthropic) para orientarme con los ejercicios y revisar el código. Después lo he probado en mi equipo con Live Server y he revisado cada ejercicio con la consola abierta.
