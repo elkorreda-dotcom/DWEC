@@ -17,3 +17,9 @@ Mi nombre en la navbar y en la pestaña, las seis cards y el ejercicio 6 con «N
 <img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
 
 El botón `.onclick` escribe una sola línea porque la propiedad solo guarda un manejador: la segunda asignación pisa a la primera. `addEventListener` va sumando manejadores, por eso salen dos. «Solo una vez» se pulsó dos veces y solo anotó la primera (`once: true`). Con Mayús + A, `e.key` es «A» (el carácter) y `e.code` es «KeyA» (la tecla física, igual con o sin Mayús). En la casilla del código postal, `preventDefault()` cancela las letras antes de que se escriban.
+
+### c) Ejercicios 3 y 4: captura, burbujeo y delegación
+
+<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
+
+Al pulsar en «interior», el evento baja primero (captura: exterior → medio → interior) y luego sube (burbujeo: interior → medio). En «medio» se llama a `stopPropagation()` y «exterior» ya no se entera. `target` es siempre «interior» (donde se hizo clic) y `currentTarget` cambia: es la caja que está escuchando en cada momento. Las ideas nuevas se tachan sin tener manejador propio porque su clic sube hasta la lista `#ideas`, que es la que escucha.
