@@ -35,3 +35,7 @@ El código postal 53000 falla porque la provincia 53 no existe (de 01 a 52) y la
 <img src="capturas/e.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
 Después de guardar mi nombre con el tema oscuro y recargar, la página lee las cookies y aplica el tema. `document.cookie` solo enseña `nombre=…; tema=oscuro`: los atributos `max-age` (30 días en segundos), `path=/` y `SameSite=Lax` no se leen, solo se usan al escribirla. Para borrarla se vuelve a escribir vacía con `max-age=0` y el mismo `path`.
+
+## Reflexión
+
+La delegación funciona gracias al burbujeo: el clic en un `<li>` sube hasta la lista, así que con un solo manejador en el padre controlo todos los hijos, también los que se crean después, y no tengo que añadir ni quitar manejadores cada vez. Comprobar un formato con una expresión regular en el navegador no basta porque el usuario puede desactivar JavaScript o mandar los datos directamente al servidor: sirve para avisar rápido, pero el servidor tiene que volver a validarlo. En una cookie guardaría preferencias pequeñas y sin importancia, como el tema o el idioma. Nunca guardaría contraseñas, datos bancarios ni datos personales, porque se envían en cada petición y se pueden leer desde el navegador.
