@@ -11,3 +11,9 @@ Una página con seis cards, una por ejercicio: formas de enganchar un evento, te
 <img src="capturas/A.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
 Mi nombre en la navbar y en la pestaña, las seis cards y el ejercicio 6 con «No hay preferencias guardadas.» porque todavía no hay cookies.
+
+### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
+
+<img src="capturas/b.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
+
+El botón `.onclick` escribe una sola línea porque la propiedad solo guarda un manejador: la segunda asignación pisa a la primera. `addEventListener` va sumando manejadores, por eso salen dos. «Solo una vez» se pulsó dos veces y solo anotó la primera (`once: true`). Con Mayús + A, `e.key` es «A» (el carácter) y `e.code` es «KeyA» (la tecla física, igual con o sin Mayús). En la casilla del código postal, `preventDefault()` cancela las letras antes de que se escriban.
