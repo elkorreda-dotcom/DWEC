@@ -15,7 +15,7 @@
 <body>
 
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR con tu nombre -->
   <nav class="navbar bg-primary" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand"><i class="bi bi-person-circle"></i> Reda El Qourchi</span>
@@ -54,6 +54,10 @@
                   <input class="form-check-input" type="radio" name="bebida" id="bebidaChocolate" value="chocolate">
                   <label class="form-check-label" for="bebidaChocolate">Chocolate · 1,50 €</label>
                 </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaEspecial" value="especial">
+                  <label class="form-check-label" for="bebidaEspecial">Especial Reda · 1,40 €</label>
+                </div>
               </fieldset>
               <fieldset class="mb-3">
                 <legend class="fs-6 fw-semibold">Extras</legend>
@@ -68,6 +72,10 @@
                 <div class="form-check">
                   <input class="form-check-input" type="checkbox" name="extra" id="extraNata" value="nata">
                   <label class="form-check-label" for="extraNata">Nata · +0,40 €</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extra" id="extraCanela" value="canela">
+                  <label class="form-check-label" for="extraCanela">Canela · +0,30 €</label>
                 </div>
               </fieldset>
               <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg"></i> Añadir al pedido</button>
