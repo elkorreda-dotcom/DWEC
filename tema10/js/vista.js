@@ -2,7 +2,7 @@
   Tarea 10 · DWEC · Reda El Qourchi
   vista.js: la VISTA. Solo pinta: recibe el pedido y lo enseña en la página.
   Las funciones pintar… y anotar son observadores: se suscriben al pedido en app.js.
-  Viene hecho, menos tu observador firmar(), al final (ejercicio 3).
+  Al final está mi observador firmar() (ejercicio 3).
 */
 
 // 1.4 → "1,40 €"
@@ -71,6 +71,7 @@ export function anotar(pedido) {
 }
 
 
-// TODO (ejercicio 3): tu observador. Escribe y exporta la función firmar(pedido), que escriba en #firma
-//       «Te atiende [tu nombre] · 3 bebidas». Para el número de bebidas, usa cuantas(pedido), que está arriba.
-//       Pista: como en pintarContador, con document.querySelector("#firma").textContent = `…`;
+// Mi observador: la firma del pedido, «Te atiende Reda · 3 bebidas»
+export function firmar(pedido) {
+  document.querySelector("#firma").textContent = `Te atiende Reda · ${cuantas(pedido)}`;
+}

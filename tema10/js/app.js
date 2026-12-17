@@ -15,7 +15,7 @@
 // Lo que usa este archivo, una línea por módulo
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
-import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { pintarPedido, pintarContador, anotar, firmar } from "./vista.js";
 
 console.log("app.js cargado como módulo");
 
@@ -31,10 +31,11 @@ const pedido = Pedido.obtener();
 // Ejercicio 3 · Los observadores: las partes de la vista que se actualizan solas
 // ============================================================
 
-// TODO: suscribe al pedido las tres funciones de la vista, una por línea:
-//       pedido.suscribir(pintarPedido);   y lo mismo con pintarContador y con anotar.
-//       Ojo: se pasa la función, sin paréntesis.
-// TODO: suscribe también tu observador firmar (y añádelo al import de vista.js de arriba).
+// Se pasa la función, sin paréntesis: la llamará el pedido cada vez que cambie
+pedido.suscribir(pintarPedido);
+pedido.suscribir(pintarContador);
+pedido.suscribir(anotar);
+pedido.suscribir(firmar);              // mi observador
 
 
 // ============================================================
@@ -75,5 +76,5 @@ document.querySelector("#vaciar").addEventListener("click", () => {
   console.log("Pedido vaciado");
 });
 
-// TODO (ejercicio 3): la primera pintura. Al final de todo, pedido.notificar();
-//       para que los observadores enseñen el pedido vacío nada más abrir la página.
+// La primera pintura: los observadores enseñan el pedido vacío nada más abrir la página
+pedido.notificar();
